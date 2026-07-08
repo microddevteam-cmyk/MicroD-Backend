@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Admins
+    match /admins/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // User profiles
+    match /users/{userId} {
+      // Users can only read their own profile, admins can read all
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      
+      // Users can create their profile upon signup (must start with 0 points)
+      allow create: if request.auth != null && request.auth.uid == userId 
+                    && request.resource.data.totalPoints == 0;
+      
+      // Users can update their basic info, but CANNOT update points directly
+      allow update: if request.auth != null && (request.auth.uid == userId
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'email']) || isAdmin());
+    }
+
+    // Waste Submissions
+    match /submissions/{submissionId} {
+      // Users can read their own submissions, admins can read all
+      // We use .get('userId', '') to prevent 'undefined' errors if a legacy document is missing the field
+      allow read: if request.auth != null && (isAdmin() || resource.data.get('userId', '') == request.auth.uid);
+      
+      // Users can create a new submission, but strictly with PENDING_AI status and no points
+      allow create: if request.auth != null 
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.status == 'PENDING_AI'
+                    && request.resource.data.pointsAwarded == 0;
+                    
+      // Users cannot update or delete submissions once created (only backend/admin can)
+      allow update: if request.auth != null && isAdmin();
+      allow delete: if request.auth != null && isAdmin();
+    }
+  }
+}

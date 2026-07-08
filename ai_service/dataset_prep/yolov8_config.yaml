@@ -1,0 +1,41 @@
+# YOLOv8 Training Configuration for MicroD Plastic Waste Detection
+path: ../dataset
+train: images/train
+val: images/val
+test: images/test
+
+# Number of classes
+nc: 10
+
+# Class names mapping to Phase 4.4 taxonomy
+names:
+  0: clear_beverage_bottle
+  1: milk_container
+  2: detergent_container
+  3: shampoo_bottle
+  4: medicine_bottle
+  5: spray_bottle
+  6: plastic_bag
+  7: plastic_wrapper
+  8: food_container
+  9: bottle_cap
+
+# Training Hyperparameters (Overrides default args.yaml)
+epochs: 150
+patience: 30
+batch: 16
+imgsz: 640
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+# Augmentations (Mosaic is highly effective for varied object scales)
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.1

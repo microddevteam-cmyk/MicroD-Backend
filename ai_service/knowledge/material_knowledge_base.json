@@ -1,0 +1,233 @@
+{
+  "metadata": {
+    "version": "mapping-v2.1.0",
+    "taxonomyVersion": "taxonomy-v1.0.0",
+    "updatedAt": "2026-07-10T00:00:00Z",
+    "author": "MicroD AI Team",
+    "description": "Expanded 20-class taxonomy for municipal waste. Includes placeholders for Stage 2 & 3.",
+    "supportedObjectClasses": [
+      "clear_beverage_bottle",
+      "colored_beverage_bottle",
+      "milk_jug",
+      "detergent_container",
+      "shampoo_bottle",
+      "medicine_bottle",
+      "spray_bottle",
+      "plastic_bag",
+      "plastic_wrapper",
+      "clamshell_container",
+      "food_tub",
+      "bottle_cap",
+      "plastic_cup",
+      "plastic_cutlery",
+      "styrofoam_cup",
+      "styrofoam_container",
+      "plastic_straw",
+      "plastic_plate",
+      "trash_bag",
+      "miscellaneous_plastic"
+    ]
+  },
+  "mappings": {
+    "clear_beverage_bottle": {
+      "displayName": "Clear Beverage Bottle",
+      "polymerType": "PET",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.95,
+      "reasonCode": "R_PET_CLEAR_BEVERAGE",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["crushed", "missing_cap", "dirty"] }
+    },
+    "colored_beverage_bottle": {
+      "displayName": "Colored Beverage Bottle",
+      "polymerType": "PET",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.90,
+      "reasonCode": "R_PET_COLORED_BEVERAGE",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["crushed", "dirty"] }
+    },
+    "milk_jug": {
+      "displayName": "Milk Jug",
+      "polymerType": "HDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.95,
+      "reasonCode": "R_HDPE_MILK_JUG",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["crushed"] }
+    },
+    "detergent_container": {
+      "displayName": "Detergent Container",
+      "polymerType": "HDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.90,
+      "reasonCode": "R_HDPE_DETERGENT",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": [] }
+    },
+    "shampoo_bottle": {
+      "displayName": "Shampoo Bottle",
+      "polymerType": "HDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.75,
+      "reasonCode": "R_HDPE_SHAMPOO",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["empty", "dirty"] }
+    },
+    "medicine_bottle": {
+      "displayName": "Medicine Bottle",
+      "polymerType": "UNKNOWN",
+      "materialClass": "Thermoplastic",
+      "recyclability": "UNKNOWN",
+      "estimationConfidence": 0.50,
+      "reasonCode": "R_UNKNOWN_MEDICINE",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["empty"] }
+    },
+    "spray_bottle": {
+      "displayName": "Spray Bottle",
+      "polymerType": "HDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.70,
+      "reasonCode": "R_HDPE_SPRAY",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["broken_trigger"] }
+    },
+    "plastic_bag": {
+      "displayName": "Plastic Bag",
+      "polymerType": "LDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "DROP_OFF",
+      "estimationConfidence": 0.85,
+      "reasonCode": "R_LDPE_BAG",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["torn", "knotted"] }
+    },
+    "plastic_wrapper": {
+      "displayName": "Plastic Wrapper",
+      "polymerType": "PP",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.70,
+      "reasonCode": "R_PP_WRAPPER",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["torn"] }
+    },
+    "clamshell_container": {
+      "displayName": "Clamshell Container",
+      "polymerType": "UNKNOWN",
+      "materialClass": "Thermoplastic",
+      "recyclability": "UNKNOWN",
+      "estimationConfidence": 0.40,
+      "reasonCode": "R_UNKNOWN_CLAMSHELL",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["broken", "dirty_food"] }
+    },
+    "food_tub": {
+      "displayName": "Food Tub (e.g. Yogurt)",
+      "polymerType": "PP",
+      "materialClass": "Thermoplastic",
+      "recyclability": "CURBSIDE",
+      "estimationConfidence": 0.80,
+      "reasonCode": "R_PP_FOOD_TUB",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["dirty_food"] }
+    },
+    "bottle_cap": {
+      "displayName": "Bottle Cap",
+      "polymerType": "PP",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.85,
+      "reasonCode": "R_PP_CAP",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["weathered"] }
+    },
+    "plastic_cup": {
+      "displayName": "Plastic Cup",
+      "polymerType": "UNKNOWN",
+      "materialClass": "Thermoplastic",
+      "recyclability": "UNKNOWN",
+      "estimationConfidence": 0.50,
+      "reasonCode": "R_UNKNOWN_CUP",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["crushed", "stacked"] }
+    },
+    "plastic_cutlery": {
+      "displayName": "Plastic Cutlery",
+      "polymerType": "PS",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.70,
+      "reasonCode": "R_PS_CUTLERY",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["broken"] }
+    },
+    "styrofoam_cup": {
+      "displayName": "Styrofoam Cup",
+      "polymerType": "PS",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.90,
+      "reasonCode": "R_EPS_CUP",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["bitten", "weathered"] }
+    },
+    "styrofoam_container": {
+      "displayName": "Styrofoam Food Container",
+      "polymerType": "PS",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.90,
+      "reasonCode": "R_EPS_CONTAINER",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["broken", "dirty_food"] }
+    },
+    "plastic_straw": {
+      "displayName": "Plastic Straw",
+      "polymerType": "PP",
+      "materialClass": "Thermoplastic",
+      "recyclability": "SPECIALIZED",
+      "estimationConfidence": 0.85,
+      "reasonCode": "R_PP_STRAW",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["bent"] }
+    },
+    "plastic_plate": {
+      "displayName": "Plastic Plate",
+      "polymerType": "UNKNOWN",
+      "materialClass": "Thermoplastic",
+      "recyclability": "UNKNOWN",
+      "estimationConfidence": 0.40,
+      "reasonCode": "R_UNKNOWN_PLATE",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["broken", "dirty_food"] }
+    },
+    "trash_bag": {
+      "displayName": "Trash Bag",
+      "polymerType": "LDPE",
+      "materialClass": "Thermoplastic",
+      "recyclability": "DROP_OFF",
+      "estimationConfidence": 0.90,
+      "reasonCode": "R_LDPE_TRASH_BAG",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": ["knotted", "torn"] }
+    },
+    "miscellaneous_plastic": {
+      "displayName": "Miscellaneous Plastic Object",
+      "polymerType": "UNKNOWN",
+      "materialClass": "Unknown",
+      "recyclability": "UNKNOWN",
+      "estimationConfidence": 0.10,
+      "reasonCode": "R_UNKNOWN_MISC",
+      "stage2_waste_classification": { "wasteHeuristic": null },
+      "stage3_object_condition": { "expectedCues": [] }
+    }
+  }
+}
